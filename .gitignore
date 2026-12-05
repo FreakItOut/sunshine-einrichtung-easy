@@ -1,0 +1,22 @@
+# Build-Artefakte
+dist/
+
+# Laufzeitdaten des Assistenten
+SunshineSetup/work/
+SunshineSetup/downloads/
+SunshineSetup/logs/
+work/
+downloads/
+logs/
+
+# Sicherungen und Protokolle
+backup/
+*.log
+*.bak
+
+# Pakete (werden als Release-Asset hochgeladen)
+*.zip
+
+# Windows
+Thumbs.db
+desktop.ini

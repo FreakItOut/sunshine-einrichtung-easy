@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Auschecken
+        uses: actions/checkout@v4
+
+      - name: ps2exe installieren
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module ps2exe -Scope CurrentUser -Force -AllowClobber
+
+      - name: Version aus Tag ableiten
+        id: ver
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          if ($v -notmatch '^\d+\.\d+\.\d+\.\d+$') {
+            $parts = @($v.Split('.'))
+            while ($parts.Count -lt 4) { $parts += '0' }
+            $v = (($parts[0..3]) -join '.')
+          }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: EXE bauen
+        shell: pwsh
+        run: ./build-exe.ps1 -Version ${{ steps.ver.outputs.version }}
+
+      - name: Paket packen und Prüfsumme bilden
+        shell: pwsh
+        run: |
+          $v = "${{ steps.ver.outputs.version }}"
+          $short = ($v -split '\.')[0..2] -join '.'
+          $zip = "SunshineSetup-$short.zip"
+          Compress-Archive -Path dist\* -DestinationPath $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash
+          "$hash  $zip" | Set-Content SHA256SUMS.txt -Encoding ASCII
+          Get-Content SHA256SUMS.txt
+
+      - name: Release veröffentlichen
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            SunshineSetup-*.zip
+            SHA256SUMS.txt
+          generate_release_notes: true
+          fail_on_unmatched_files: true
