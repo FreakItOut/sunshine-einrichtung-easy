@@ -1,5 +1,7 @@
 # Sunshine Einrichtung Easy
 
+**Deutsch** | [English](README.en.md)
+
 Ein Klick-Assistent, der einen Windows-PC streaming-fertig macht: **Sunshine**
 installieren, **Spiel- und Sprachchat-Audio trennen** (Voicemeeter), **Tailscale**
 einrichten, Programme als Moonlight-Kacheln eintragen und den Web-Zugang setzen.
@@ -43,7 +45,7 @@ echtem Rückbau.
 
 ## Loslegen
 
-1. Neueste `SunshineSetup-x.y.z.zip` aus den [Releases](../../releases) laden
+1. Neueste `SunshineSetup-x.y.z.zip` aus den [Releases](https://github.com/FreakItOut/sunshine-einrichtung-easy/releases) laden
 2. In einen **beschreibbaren Ordner** entpacken (Desktop, Dokumente, Downloads)
 3. `SunshineSetup.exe` starten und UAC bestätigen
 4. Schritte einzeln prüfen oder **„Alles ausführen"** wählen
