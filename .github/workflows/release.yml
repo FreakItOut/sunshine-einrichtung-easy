@@ -13,7 +13,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: ps2exe installieren
         shell: pwsh
